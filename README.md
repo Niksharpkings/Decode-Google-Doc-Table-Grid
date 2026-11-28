@@ -1,8 +1,14 @@
 # Decode-Google-Doc-Table-Grid
 
+## Overview
+
+GitHub repository for the Decode-Google-Doc-Table-Grid project.
+<code>• https://www.github.com/Niksharpkings/Decode-Google-Doc-Table-Grid</code>
+<code>• https://www.niksharpkings.github.io/Decode-Google-Doc-Table-Grid</code>
+
 Decode a Google Doc containing a list of Unicode characters and their positions in a 2D grid into a hidden message. This project is part of a dataannotation.tech job application.
 
-In this exercise, you will write code to solve a problem. Your code must be in JavaScript
+In this exercise, you will write code to solve a problem. The goal is to decode a hidden message from a Google Doc containing a grid of Unicode characters.
 
 ## Problem:
 
@@ -10,9 +16,8 @@ You are given a published Google Doc like this one below that contains a list of
 
 • This is an example document showing the format of the input data for the coding assessment exercise:
 
-
 | x-coordinate   | Character   | y-coordinate  |
-| ---------------- | ------------- | --------------- |
+| -------------- | ----------- | ------------- |
 | 0              | █          | 0             |
 | 0              | █          | 1             |
 | 0              | █          | 2             |
@@ -23,6 +28,7 @@ You are given a published Google Doc like this one below that contains a list of
 | -------------- | ----------- | ------------- |
 
 ## Task:
+
 • Write a function that takes in the URL for such a Google Doc as an argument, retrieves and parses the data in the document, and prints the grid of characters.
 
 • When printed in a fixed-width font, the characters in the grid will form a graphic showing a sequence of uppercase letters, which is the secret message.
@@ -47,9 +53,7 @@ Open the web interface through Live Server, GitHub Pages, or `http://127.0.0.1:3
 
 ### Example URL:
 
-```
-https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub
-```
+<code>https://docs.google.com/document/d/e/2PACX-1vQ0WTpRRjdbFj5HZO1eoFXxYsEMwwWHA_iuil1qgL2HC4PQ4jzBLPbj3VWYrjSdExxjkpUlpSk39Slx/pub</code>
 
 ### Example Output
 
@@ -60,10 +64,16 @@ The simplified example document linked above draws out the letter 'F':
 █
 
 Note:
-The coordinates (0, 0) will always correspond to the same corner of the grid as in this example, so make sure to understand in which directions the x- and y-coordinates increase.
+
+> The coordinates (0, 0) will always correspond to the same corner of the grid as in this example, so make sure to understand in which directions the x- and y-coordinates increase.
+> The x-coordinate increases to the right, and the y-coordinate increases upward.
+> The largest y-coordinate will be at the top of the grid.
+> The grid should be printed from top to bottom, with the largest y-coordinate first.
 
 ## Specifications:
+
 ### JavaScript
+
 > You may write helper functions, but there should be one function that:
 > Takes in one argument, which is a string containing the URL for the Google Doc with the input data, AND
 > When called, prints the grid of characters specified by the input data, displaying a graphic of correctly oriented uppercase letters.
@@ -71,32 +81,30 @@ The coordinates (0, 0) will always correspond to the same corner of the grid as 
 
 ## Quick Start
 
-Open the project with VS Code Live Server, or start the interactive web interface
-from the project directory:
+> Open the project with VS Code Live Server, or start the interactive web interface from the project directory:
 
-```sh
+```JavaScript
 node decode_grid.js --serve
 ```
 
-For the Node server, open **http://127.0.0.1:3000** in your browser. The browser
-fetches published Google Docs directly; Live Server and GitHub Pages do not need
-a Node server. The document must be publicly published and accessible to the browser.
+> For the Node server, open **http://127.0.0.1:3000** in your browser.
+> The browser fetches published Google Docs directly; Live Server and GitHub Pages do not need a Node server.
+> The document must be publicly published and accessible to the browser.
 
 ### GitHub Pages
 
-Push `index.html` and `decode_grid.js` to the root of your repository. In
-**Settings → Pages**, choose **Deploy from a branch**, select the branch and
-`/(root)`, and save. Open the published URL shown in Pages settings once deployment
-completes.
-
+> Push `index.html` and `decode_grid.js` to the root of your repository.
+> In **Settings → Pages**, choose **Deploy from a branch**, select the branch and
+> `/(root)`, and save.
+> Open the published URL shown in Pages settings once deployment completes.
 
 ### Command Line
 
-```sh
+```JavaScript
 node decode_grid.js <published-google-doc-url>
 ```
 
-Decodes the document and prints the grid to stdout.
+> Decodes the document and prints the grid to standard output.
 
 ## How It Works
 
@@ -126,7 +134,7 @@ Decodes the document and prints the grid to stdout.
 ```
 █▀▀▀
 █▀▀ 
-█   
+█
 ```
 
 This reveals the letter **F**.
@@ -173,3 +181,13 @@ The same `decode_grid.js` file automatically:
 - Shows error messages and status updates
 - Properly escapes and formats the output grid
 - Handles both synchronous and asynchronous decoding seamlessly
+- Provides real-time feedback for user interactions
+- Ensures consistent behavior across different browsers and environments
+- Provides detailed error messages for invalid input
+- Maintains a consistent and user-friendly interface
+- Supports both light and dark themes for better accessibility
+- Provides keyboard navigation support for improved usability
+- Ensures compatibility with screen readers for accessibility
+- Provides responsive design for different screen sizes and devices
+- Ensures smooth performance and minimal latency for user interactions
+- Provides clear visual feedback for all user actions

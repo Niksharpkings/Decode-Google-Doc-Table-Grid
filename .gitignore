@@ -428,3 +428,4 @@ FodyWeavers.xsd
 googledocexample.txt
 *googledocexample.txt
 *.googledocexample.txt
+/googledocexample.txt
