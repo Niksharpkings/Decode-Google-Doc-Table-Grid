@@ -425,9 +425,14 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
-googledocexample.txt
-*googledocexample.txt
-*.googledocexample.txt
-/googledocexample.txt
-/Decode-Google-Doc-Table-Grid/decode_grid.py
-/decode_grid.py
+/Back up version
+/Back up version/Back up version 2
+/Back up version/decode_grid.js
+/Back up version/Back up version 2/index.html
+/Back up version/Back up version 2/decode_grid.test.js
+/Back up version/Back up version 2/decode_grid.js
+/Back up version/Back up version 2/Backup up version 3/index.html
+/Back up version/Back up version 2/Backup up version 3/decode_grid.test.js
+/Back up version/Back up version 2/Backup up version 3/decode_grid.js
+/.history
+/.vscode
