@@ -429,3 +429,5 @@ googledocexample.txt
 *googledocexample.txt
 *.googledocexample.txt
 /googledocexample.txt
+/Decode-Google-Doc-Table-Grid/decode_grid.py
+/decode_grid.py
