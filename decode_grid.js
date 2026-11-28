@@ -3,6 +3,7 @@
 // Github: https://github.com/Niksharpkings/Decode-Google-Doc-Table-Grid
 // Github Pages: https://niksharpkings.github.io/Decode-Google-Doc-Table-Grid/
 // For dataannotation.tech job application:
+
 // Decode a published Google Doc of coordinates and characters into a 2D grid.
 function cellText(html) { // Extracts and decodes the text content of an HTML cell.
   const namedEntities = { // Supported named HTML entities
