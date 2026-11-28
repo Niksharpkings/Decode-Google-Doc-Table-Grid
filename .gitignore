@@ -436,3 +436,7 @@ FodyWeavers.xsd
 /Back up version/Back up version 2/Backup up version 3/decode_grid.js
 /.history
 /.vscode
+/Decode-Google-Doc-Table-Grid/decode_grid.py
+/.vscode/*
+/Decode-Google-Doc-Table-Grid/.vscode
+/Decode-Google-Doc-Table-Grid/Back up version
