@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"> <!-- Starts the html element. -->
+
+<head> <!-- Starts the head element. -->
+  <meta charset="utf-8"> <!-- Starts the meta element. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Starts the meta element. -->
+  <title>Decode the grid</title> <!-- Starts the title element. -->
+  <style>
+    :root { /* Starts a CSS rule block. */
+      color-scheme: dark; /* Sets the color-scheme CSS property. */
+      font-family: system-ui, sans-serif; /* Sets the font-family CSS property. */
+      background: #101725; /* Sets the background CSS property. */
+      color: #eef3fb; /* Sets the color CSS property. */
+    }
+    * { box-sizing: border-box; } /* Sets the box-sizing CSS property. */
+
+    body { margin: 0; } /* Sets the margin CSS property. */
+
+    main {
+      max-width: 1120px; /* Sets the max-width CSS property. */
+      margin: auto; /* Sets the margin CSS property. */
+      padding: 48px 24px 72px; /* Sets the padding CSS property. */
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem); /* Sets the font-size CSS property. */
+      margin: 8px 0 12px; /* Sets the margin CSS property. */
+      letter-spacing: -.04em; /* Sets the letter-spacing CSS property. */
+    }
+
+    h2 {
+      font-size: 1.15rem; /* Sets the font-size CSS property. */
+      margin: 0 0 12px; /* Sets the margin CSS property. */
+    }
+
+    p {
+      line-height: 1.6; /* Sets the line-height CSS property. */
+      color: #b7c4d7; /* Sets the color CSS property. */
+    }
+
+    .eyebrow {
+      color: #81d8c6; /* Sets the color CSS property. */
+      font-size: .75rem; /* Sets the font-size CSS property. */
+      font-weight: 700; /* Sets the font-weight CSS property. */
+      letter-spacing: .14em; /* Sets the letter-spacing CSS property. */
+      text-transform: uppercase; /* Sets the text-transform CSS property. */
+    }
+
+    .intro {
+      max-width: 660px; /* Sets the max-width CSS property. */
+      margin-bottom: 32px; /* Sets the margin-bottom CSS property. */
+    }
+
+    .layout {
+      display: grid; /* Sets the display CSS property. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* Sets the grid-template-columns CSS property. */
+      gap: 20px; /* Sets the gap CSS property. */
+      align-items: start; /* Sets the align-items CSS property. */
+    }
+
+    .card {
+      background: #182233; /* Sets the background CSS property. */
+      border: 1px solid #2c3b50; /* Sets the border CSS property. */
+      border-radius: 14px; /* Sets the border-radius CSS property. */
+      padding: 24px; /* Sets the padding CSS property. */
+    }
+
+    .steps {
+      display: grid; /* Sets the display CSS property. */
+      gap: 14px; /* Sets the gap CSS property. */
+      margin: 20px 0 0; /* Sets the margin CSS property. */
+      padding-left: 22px; /* Sets the padding-left CSS property. */
+      color: #cbd6e5; /* Sets the color CSS property. */
+      line-height: 1.55; /* Sets the line-height CSS property. */
+    }
+
+    .steps strong {
+      color: #eef3fb; /* Sets the color CSS property. */
+    }
+
+    label {
+      display: block; /* Sets the display CSS property. */
+      font-size: .85rem; /* Sets the font-size CSS property. */
+      font-weight: 650; /* Sets the font-weight CSS property. */
+      margin: 24px 0 8px; /* Sets the margin CSS property. */
+    }
+
+    input {
+      width: 100%; /* Sets the width CSS property. */
+      padding: 12px; /* Sets the padding CSS property. */
+      border: 1px solid #52647a; /* Sets the border CSS property. */
+      border-radius: 8px; /* Sets the border-radius CSS property. */
+      background: #101725; /* Sets the background CSS property. */
+      color: #fff; /* Sets the color CSS property. */
+      font: inherit; /* Sets the font CSS property. */
+    }
+
+    input:focus-visible, /* Sets the input CSS property. */
+    button:focus-visible {
+      outline: 2px solid #81d8c6; /* Sets the outline CSS property. */
+      outline-offset: 3px; /* Sets the outline-offset CSS property. */
+    }
+
+    button {
+      margin-top: 14px; /* Sets the margin-top CSS property. */
+      padding: 11px 18px; /* Sets the padding CSS property. */
+      border: 0; /* Sets the border CSS property. */
+      border-radius: 8px; /* Sets the border-radius CSS property. */
+      background: #81d8c6; /* Sets the background CSS property. */
+      color: #102924; /* Sets the color CSS property. */
+      font: inherit; /* Sets the font CSS property. */
+      font-weight: 700; /* Sets the font-weight CSS property. */
+      cursor: pointer; /* Sets the cursor CSS property. */
+    }
+
+    button:disabled {
+      opacity: .6; /* Sets the opacity CSS property. */
+      cursor: wait; /* Sets the cursor CSS property. */
+    }
+
+    .status {
+      min-height: 1.5em; /* Sets the min-height CSS property. */
+      margin: 14px 0 8px; /* Sets the margin CSS property. */
+      font-size: .88rem; /* Sets the font-size CSS property. */
+    }
+
+    .error {
+      color: #ffaaaa; /* Sets the color CSS property. */
+    }
+
+    pre {
+      margin: 0; /* Sets the margin CSS property. */
+      padding: 16px; /* Sets the padding CSS property. */
+      overflow: auto; /* Sets the overflow CSS property. */
+      border-radius: 8px; /* Sets the border-radius CSS property. */
+      background: #0c1421; /* Sets the background CSS property. */
+      color: #d7f6ec; /* Sets the color CSS property. */
+      font: .9rem/1.5 ui-monospace, Consolas, monospace; /* Sets the font CSS property. */
+    }
+
+    #output {
+      min-height: 130px; /* Sets the min-height CSS property. */
+    }
+
+    .source {
+      margin-top: 20px; /* Sets the margin-top CSS property. */
+    }
+
+    .source pre {
+      max-height: 550px; /* Sets the max-height CSS property. */
+    }
+
+    code {
+      color: #d7f6ec; /* Sets the color CSS property. */
+    }
+
+    @media (max-width: 700px) {
+      main {
+        padding: 32px 16px; /* Sets the padding CSS property. */
+      }
+
+      .layout {
+        grid-template-columns: 1fr; /* Sets the grid-template-columns CSS property. */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="eyebrow">JavaScript exercise · No external libraries</div> <!-- Starts the div element. -->
+    <h1>Decode the grid.</h1> <!-- Starts the h1 element. -->
+    <p class="intro">Turn a published Google Doc of coordinates and characters into a hidden message.</p> <!-- Starts the p element. -->
+    <div class="layout"> <!-- Starts the div element. -->
+      <section class="card"> <!-- Starts the section element. -->
+        <h2>How it works</h2> <!-- Starts the h2 element. -->
+        <p>Each row in the document places one character on a two-dimensional grid.</p> <!-- Starts the p element. -->
+        <ol class="steps"> <!-- Starts the ol element. -->
+          <li><strong>Fetch the document.</strong> Read the published Google Doc as HTML.</li> <!-- Starts the li element. -->
+          <li><strong>Parse the table.</strong> Extract the x-coordinate, character, and y-coordinate from each row. <!-- Starts the li element. -->
+          </li> <!-- Ends the li element. -->
+          <li><strong>Build the grid.</strong> Fill unspecified positions with spaces, starting from (0, 0).</li> <!-- Starts the li element. -->
+          <li><strong>Print top to bottom.</strong> x increases to the right; y increases upward, so the largest y is <!-- Starts the li element. -->
+            printed first.</li> <!-- HTML markup. -->
+        </ol> <!-- Ends the ol element. -->
+      </section> <!-- Ends the section element. -->
+      <section class="card"> <!-- Starts the section element. -->
+        <h2>Test the decoder</h2> <!-- Starts the h2 element. -->
+        <p>Use a published Google Docs URL to reveal its grid.</p> <!-- Starts the p element. -->
+        <p>Example: https://docs.google.com/document/d/e/.../pub</p>
+        <form id="form"> <!-- Starts the form element. -->
+          <label for="url">Published document URL</label> <!-- Starts the label element. -->
+          <input id="url" type="url" required placeholder="https://docs.google.com/document/d/e/.../pub"> <!-- Starts the input element. -->
+          <button id="submit" type="submit">Decode message</button> <!-- Starts the button element. -->
+        </form> <!-- Ends the form element. -->
+        <output id="status" class="status" aria-live="polite">Ready to decode.</output>
+        <pre id="output">Your output will appear here.</pre> <!-- Starts the pre element. -->
+      </section> <!-- Ends the section element. -->
+    </div> <!-- Ends the div element. -->
+    <section class="card source"> <!-- Starts the section element. -->
+      <h2>Solution code</h2> <!-- Starts the h2 element. -->
+      <p>The same JavaScript runs the test above. The browser fetches the published document directly.</p>
+      <pre><code id="source">Loading code…</code></pre> <!-- Starts the pre element. -->
+    </section> <!-- Ends the section element. -->
+  </main> <!-- Ends the main element. -->
+  <script src="./decode_grid.js" defer></script> <!-- Marks the embedded style or script block. -->
+</body> <!-- Ends the body element. -->
+
+</html> <!-- Ends the html element. -->
