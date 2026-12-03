@@ -4,7 +4,7 @@
 
 GitHub repository for the Decode-Google-Doc-Table-Grid project.
 <code>• https://www.github.com/Niksharpkings/Decode-Google-Doc-Table-Grid</code>
-<code>• https://www.niksharpkings.github.io/Decode-Google-Doc-Table-Grid</code>
+<code>• niksharpkings.github.io/Decode-Google-Doc-Table-Grid</code>
 
 Decode a Google Doc containing a list of Unicode characters and their positions in a 2D grid into a hidden message. This project is part of a dataannotation.tech job application.
 
